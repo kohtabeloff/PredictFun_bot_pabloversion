@@ -105,7 +105,7 @@ class PredictWebSocket:
         remaining = set(str(mid) for mid in market_ids)
         try:
             async with asyncio.timeout(timeout):
-                ws_kwargs: dict = {"heartbeat": 10.0}
+                ws_kwargs: dict = {"heartbeat": 10.0, "compress": 15}
                 if self._proxy:
                     ws_kwargs["proxy"] = self._proxy
                 async with aiohttp.ClientSession() as session:
@@ -148,7 +148,7 @@ class PredictWebSocket:
     async def fetch_snapshot(self, market_id: str, timeout: float = 8.0) -> dict | None:
         try:
             async with asyncio.timeout(timeout):
-                ws_kwargs: dict = {"heartbeat": 10.0}
+                ws_kwargs: dict = {"heartbeat": 10.0, "compress": 15}
                 if self._proxy:
                     ws_kwargs["proxy"] = self._proxy
                 async with aiohttp.ClientSession() as session:
@@ -188,7 +188,7 @@ class PredictWebSocket:
 
         while self._running:
             try:
-                ws_kwargs: dict = {"heartbeat": 10.0}
+                ws_kwargs: dict = {"heartbeat": 10.0, "compress": 15}
                 if self._proxy:
                     ws_kwargs["proxy"] = self._proxy
 
@@ -340,7 +340,7 @@ class _PoolSlot:
 
         while self._running:
             try:
-                ws_kwargs: dict = {"heartbeat": 10.0}
+                ws_kwargs: dict = {"heartbeat": 10.0, "compress": 15}
                 if self._proxy:
                     ws_kwargs["proxy"] = self._proxy
 
@@ -517,7 +517,7 @@ class WebSocketPool:
         remaining = set(str(mid) for mid in market_ids)
         try:
             async with asyncio.timeout(timeout):
-                ws_kwargs: dict = {"heartbeat": 10.0}
+                ws_kwargs: dict = {"heartbeat": 10.0, "compress": 15}
                 if self._proxy:
                     ws_kwargs["proxy"] = self._proxy
                 async with aiohttp.ClientSession() as session:
@@ -561,7 +561,7 @@ class WebSocketPool:
         """Одноразовый snapshot через отдельное соединение."""
         try:
             async with asyncio.timeout(timeout):
-                ws_kwargs: dict = {"heartbeat": 10.0}
+                ws_kwargs: dict = {"heartbeat": 10.0, "compress": 15}
                 if self._proxy:
                     ws_kwargs["proxy"] = self._proxy
                 async with aiohttp.ClientSession() as session:
